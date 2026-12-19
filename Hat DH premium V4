@@ -1,24 +1,25 @@
+local player = game.Players.LocalPlayer
 -- // UH OH WE NEED TO CHECK.
 local bannos = {
 " "
 }
-if table.find(bannos, game.Players.LocalPlayer.Name) then
-game.TextChatService.TextChannels.RBXGeneral:SendAsync("Whoops!, Your Banned From FE dh By TastyVanillaa")
+if table.find(bannos, player.Name) then
+game.TextChatService.TextChannels.RBXGeneral:SendAsync("Whoops!, Your Banned")
 return
 end
 -- // CHECKED
 
 -- // chat stuff lulz
-if game.Players.LocalPlayer.Name ~= "theinfgod_224629" then
+if player.Name ~= "theinfgod_224629" then
 game.TextChatService.TextChannels.RBXGeneral:SendAsync("fe dh by TastyVanillaa - Private Loader")
 task.wait(1.78)
 game.TextChatService.TextChannels.RBXGeneral:SendAsync("hope you enjoy teehee")
-elseif game.Players.LocalPlayer.Name == "theinfgod_224629" then
+elseif player.Name == "theinfgod_224629" then
 game.TextChatService.TextChannels.RBXGeneral:SendAsync("Hi TastyVanillaa, The Script Is Optimised And Fast For You!")
 end
 
 -- // fe dh HAT EDITION
-local character = game.Players.LocalPlayer.Character
+local character = player.Character
 local root = character.HumanoidRootPart
 game.ReplicatedStorage["01_server"]:FireServer("cmd","-gh 113983782251422 113983782251422 16527229831 16527229831")                          
 task.wait(1.5)
@@ -45,7 +46,7 @@ character["dhside1"].Handle.AccessoryWeld:Destroy()
 character["dhside2"].Handle.AccessoryWeld:Destroy()
 game.RunService.Heartbeat:Wait()
 game.TextChatService.TextChannels.RBXGeneral:SendAsync("-net")
-while game:GetService("RunService").Heartbeat:wait() do
+local align = function()
 character["dh1"].Handle.Position = root.Position + root.CFrame:VectorToWorldSpace(Vector3.new(0, -1, -2.7))
 character["dh1"].Handle.Orientation = root.Orientation + Vector3.new(90, 0, 0)
 character["dh2"].Handle.Position = root.Position + root.CFrame:VectorToWorldSpace(Vector3.new(-.1, -.95, -7.15))
@@ -61,4 +62,9 @@ character["dh1"].Handle.AssemblyAngularVelocity = Vector3.zero
 character["dh2"].Handle.AssemblyLinearVelocity = Vector3.zero
 character["dh2"].Handle.AssemblyAngularVelocity = Vector3.zero
 end
+local conn = game.RunService.Heartbeat:Connect(align)
+player.CharacterAdded:Connect(function()
+conn:Disconnect()
+end)
+game.TextChatService.TextChannels.RBXGeneral:SendAsync("-net")
 -- // The Original VeryNetly Shall Haunt You...
